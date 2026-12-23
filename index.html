@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#070b16">
+<title>شجرة الرسائل</title>
+<meta name="description" content="اكتب رسالة وعلّقها على الشجرة.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./styles.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 3l3 8 8 1-6 6 2 9-7-4-7 4 2-9-6-6 8-1z' fill='%23f6c96b'/%3E%3C/svg%3E">
+</head>
+<body>
+<div class="stars" aria-hidden="true"></div>
+
+<main class="wrap">
+  <header class="hero">
+    <p class="eyebrow">شجرة الرسائل</p>
+    <h1 id="treeName">شجرة عبدو</h1>
+    <p class="note" id="treeNote">اكتب رسالة من قلبك وعلّقها على الشجرة. تقدر تسيب اسمك، أو تفضل مجهول. رسالتك هتفضل مخفية لحد ما الشجرة تفتح يوم الكريسماس.</p>
+  </header>
+
+  <section class="tree-stage" aria-hidden="true">
+    <svg class="tree" viewBox="0 0 320 400">
+      <defs>
+        <linearGradient id="foliage" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#3dc79a"/>
+          <stop offset="1" stop-color="#0b4a39"/>
+        </linearGradient>
+        <radialGradient id="ground" cx="50%" cy="50%" r="50%">
+          <stop offset="0" stop-color="rgba(45,170,135,.34)"/>
+          <stop offset="1" stop-color="rgba(45,170,135,0)"/>
+        </radialGradient>
+      </defs>
+
+      <ellipse cx="160" cy="358" rx="126" ry="26" fill="url(#ground)"/>
+      <rect x="147" y="298" width="26" height="60" rx="11" fill="#3d2a1d"/>
+
+      <g stroke="url(#foliage)" stroke-width="18" stroke-linejoin="round" fill="url(#foliage)">
+        <polygon points="160,78 98,184 222,184"/>
+        <polygon points="160,132 76,262 244,262"/>
+        <polygon points="160,192 54,316 266,316"/>
+      </g>
+
+      <path class="star" d="M160 18 l6.2 14.6 15.8 1.8 -11.8 11.4 3.1 15.7 -13.3 -7.3 -13.3 7.3 3.1 -15.7 -11.8 -11.4 15.8 -1.8z" fill="#ffd166"/>
+
+      <g fill="#ffe3ab">
+        <circle class="light" cx="122" cy="152" r="3.6" style="animation-delay:-.2s"/>
+        <circle class="light" cx="198" cy="160" r="3.2" style="animation-delay:-1.1s"/>
+        <circle class="light" cx="160" cy="112" r="3" style="animation-delay:-2s"/>
+        <circle class="light" cx="104" cy="230" r="3.4" style="animation-delay:-.7s"/>
+        <circle class="light" cx="160" cy="222" r="3.8" style="animation-delay:-1.6s"/>
+        <circle class="light" cx="218" cy="234" r="3.2" style="animation-delay:-2.4s"/>
+        <circle class="light" cx="140" cy="196" r="2.8" style="animation-delay:-1.9s"/>
+        <circle class="light" cx="88" cy="292" r="3.4" style="animation-delay:-.4s"/>
+        <circle class="light" cx="136" cy="286" r="3.2" style="animation-delay:-2.7s"/>
+        <circle class="light" cx="186" cy="290" r="3.6" style="animation-delay:-1.3s"/>
+        <circle class="light" cx="232" cy="294" r="3.2" style="animation-delay:-.9s"/>
+        <circle class="light" cx="160" cy="266" r="3" style="animation-delay:-2.2s"/>
+        <circle class="light" cx="112" cy="306" r="2.8" style="animation-delay:-1.5s"/>
+        <circle class="light" cx="208" cy="310" r="3" style="animation-delay:-.6s"/>
+      </g>
+    </svg>
+  </section>
+
+  <p class="tree-count" id="treeCount" hidden></p>
+
+  <section class="card composer" id="composer">
+    <form id="form" novalidate>
+      <label class="field">
+        <span class="label">رسالتك</span>
+        <textarea id="text" maxlength="600" rows="4" placeholder="اكتب اللي في قلبك…" required></textarea>
+      </label>
+      <label class="field">
+        <span class="label">اسمك <em>(اختياري)</em></span>
+        <input id="name" type="text" maxlength="40" placeholder="سيبها فاضية لو عايز تفضل مجهول" autocomplete="name">
+      </label>
+      <button class="btn" id="send" type="submit">علّق الرسالة على الشجرة</button>
+      <p class="lock-note">رسالتك مش هتظهر لأي زائر تاني</p>
+      <p class="hint" id="hint" role="status"></p>
+    </form>
+  </section>
+
+  <section class="card done" id="done" hidden>
+    <div class="done-emoji"><svg class="done-star" viewBox="0 0 24 24" width="46" height="46" fill="#ffd166" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.3 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg></div>
+    <h2>وصلت رسالتك</h2>
+    <p>اتعلّقت على الشجرة وهتفضل مخفية بين الفروع والنجوم لحد يوم الكريسماس.</p>
+    <button class="btn ghost" id="again" type="button">اكتب رسالة تانية</button>
+  </section>
+
+  <footer class="foot">
+    <p class="foot-note">الشجرة هتتفتح يوم الكريسماس</p>
+  </footer>
+</main>
+
+<script type="module" src="./visitor.js"></script>
+</body>
+</html>
