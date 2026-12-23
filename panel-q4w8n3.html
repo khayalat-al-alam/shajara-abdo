@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#070b16">
+<title>لوحة صاحب الشجرة</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./styles.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 3l3 8 8 1-6 6 2 9-7-4-7 4 2-9-6-6 8-1z' fill='%23f6c96b'/%3E%3C/svg%3E">
+</head>
+<body>
+<div class="stars" aria-hidden="true"></div>
+
+<main class="wrap">
+  <header class="hero">
+    <p class="eyebrow">لوحة صاحب الشجرة</p>
+    <h1 id="title">شجرة عبدو</h1>
+    <p class="note" id="subtitle">هنا بتشوف كل الرسايل اللي وصلت، مين بعتها، وإمتى.</p>
+  </header>
+
+  <section class="card" id="login" style="margin-top:18px">
+    <form id="loginForm">
+      <label class="field">
+        <span class="label">كود الدخول</span>
+        <input id="code" type="password" inputmode="numeric" autocomplete="current-password" placeholder="••••••">
+      </label>
+      <button class="btn" type="submit">دخول</button>
+      <p class="hint" id="loginHint" role="status"></p>
+    </form>
+  </section>
+
+  <section id="panel" class="stack" hidden>
+    <div class="card">
+      <div class="panel-head">
+        <h2>الرسايل <span class="pill" id="count">0</span></h2>
+        <span class="head-actions">
+          <button class="link-btn" id="refresh" type="button">تحديث</button>
+          <button class="link-btn" id="logout" type="button">خروج</button>
+        </span>
+      </div>
+      <ul class="msg-list" id="list"></ul>
+      <p class="empty" id="empty" hidden>لسه مفيش رسايل.</p>
+      <p class="hint" id="listHint" role="status"></p>
+    </div>
+
+    <div class="card">
+      <h2>إعدادات الشجرة</h2>
+      <form id="settingsForm">
+        <label class="field">
+          <span class="label">اسم الشجرة</span>
+          <input id="treeName" maxlength="60">
+        </label>
+        <label class="field">
+          <span class="label">الجملة الترحيبية</span>
+          <textarea id="treeNote" maxlength="200" rows="2"></textarea>
+        </label>
+        <button class="btn" type="submit">حفظ</button>
+        <p class="hint" id="setHint" role="status"></p>
+      </form>
+    </div>
+
+    <div class="card">
+      <h2>تغيير كود الدخول</h2>
+      <form id="codeForm">
+        <label class="field">
+          <span class="label">الكود الجديد</span>
+          <input id="newCode" type="password" inputmode="numeric" autocomplete="new-password" placeholder="٦ حروف أو أرقام على الأقل">
+        </label>
+        <label class="field">
+          <span class="label">تأكيد الكود</span>
+          <input id="newCode2" type="password" inputmode="numeric" autocomplete="new-password">
+        </label>
+        <button class="btn" type="submit">تغيير الكود</button>
+        <p class="hint" id="codeHint" role="status"></p>
+      </form>
+    </div>
+
+    <div class="card">
+      <h2>لينك الشجرة</h2>
+      <p class="note" style="margin:0 0 12px;text-align:start">ابعت اللينك ده لأصحابك، وأي رسالة هتوصل هنا على طول.</p>
+      <div class="share-row">
+        <input id="shareLink" readonly>
+        <button class="btn" id="copy" type="button">نسخ</button>
+      </div>
+      <p class="hint ok" id="copyHint" role="status"></p>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <a class="foot-link" href="./index.html">صفحة الشجرة</a>
+  </footer>
+</main>
+
+<script type="module" src="./admin.js"></script>
+</body>
+</html>
