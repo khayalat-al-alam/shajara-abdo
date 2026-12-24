@@ -60,7 +60,7 @@ export async function deleteMessage(id) {
 export async function signIn(code) {
   const value = String(code || '').trim();
   if (isDemo) {
-    const saved = localStorage.getItem('tree_demo_code_v1') || '463921';
+    const saved = localStorage.getItem('tree_demo_code_v1') || 'demo-code';
     if (value !== saved) throw new Error('bad-code');
     saveToken(value);
     return;
